@@ -115,6 +115,14 @@ São disponibilizados métodos de conveniência diretos, sem a necessidade de pa
 
 O `InputManager` calcula automaticamente se o botão esquerdo foi mantido pressionado enquanto o cursor se deslocou além de um limiar configurável:
 
+
+#### As Principais funções do _Drag & Drop_ São:
+- `setDragThreshold(float)` - _define a distância mínima em pixels necessária para considerar o clique como início de arrasto._  
+- `isDraggingLeft()` - _retorna `True` se o Mouse for movimentado enquanto o botão esquerdo do Mouse estiver sendo mantido precionado._ 
+- `getMouseDelta()` - _retorna `deltaX` e `deltaY` que é o deslocamento do mouse no frame atual nos eixos **x** e **y** referente ao **Drag & Drop**._  
+- `getMouseDragDelta()` - _retorna `deltaX` e `deltaY` que é o deslocamento total nos eixos **x** e **y** referente ao **Drag & Drop**._  
+
+#### Exemplo:
 ```cpp
 input.setDragThreshold(6); // Sensibilidade de 6 píxeis
 
@@ -122,6 +130,12 @@ if (input.isDraggingLeft()) {
     auto [deltaX, deltaY] = input.getMouseDelta();
     orbitCamera(deltaX, deltaY);
 }
+
+if(input.isDraggingLeft()){
+    auto [deltaX, deltaY]input.isDragginDragDelta();
+    playerMove(deltaX,deltaY);
+}
+
 ```
 
 ## Eixos Direcionais (1D e 2D)
