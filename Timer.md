@@ -48,7 +48,7 @@ A classe `Timer` fornece um controle de tempo progressivo simples, com baixo ove
 
 C++
 
-```
+```c++
 // Construtor padrão (inativo, 0 segundos)
 Timer();
 
@@ -59,97 +59,85 @@ Timer(float seconds, bool loop = false, bool autoStart = false);
 
 ### Controles de Estado
 
-**Método**
+**Método:** `start()`
 
-**Retorno**
+**Retorno:** `void`
 
-**Descrição**
+**Descrição:** Reinicia a contagem de tempo para `0.0f` e marca o timer como ativo.
 
-`start()`
+**Método:** `stop()`
 
-`void`
+**Retorno:** `void`
 
-Reinicia a contagem de tempo para `0.0f` e marca o timer como ativo.
+**Descrição:** Para o timer e zera o tempo decorrido.
 
-`stop()`
+**Método:** `pause()`
 
-`void`
+**Retorno:** `void`
 
-Para o timer e zera o tempo decorrido.
+**Descrição:** Interrompe o avanço do tempo sem descartar o progresso atual.
 
-`pause()`
+**Método:** `resume()`
 
-`void`
+**Retorno:** `void`
 
-Interrompe o avanço do tempo sem descartar o progresso atual.
+**Descrição:** Retoma a contagem a partir do ponto em que foi pausado.
 
-`resume()`
+**Método:** `reset()`
 
-`void`
+**Retorno:** `void`
 
-Retoma a contagem a partir do ponto em que foi pausado.
-
-`reset()`
-
-`void`
-
-Zera o tempo decorrido preservando o estado de atividade (`active`).
+**Descrição:** Zera o tempo decorrido preservando o estado de atividade (`active`).
 
 ### Atualização e Consulta
 
-**Método**
+**Método:** `update(float dt)`
 
-**Retorno**
+**Retorno:** `bool`
 
-**Descrição**
+**Descrição:** Avança o temporizador pelo delta de tempo em segundos. Retorna `true` no frame exato em que a meta é atingida.
 
-`update(float dt)`
+**Método:** `update(Timestep ts)`
 
-`bool`
+**Retorno:** `bool`
 
-Avança o temporizador pelo delta de tempo em segundos. Retorna `true` no frame exato em que a meta é atingida.
+**Descrição:** Sobrecarga direta que extrai segundos do `ts`.
 
-`update(Timestep ts)`
+**Método:** `getProgress()`
 
-`bool`
+**Retorno:** `float`
 
-Sobrecarga direta que extrai segundos do `ts`.
+**Descrição:** Retorna o percentual decorrido normalizado entre `0.0f` e `1.0f`.
 
-`getProgress()`
+**Método:** `getTimeLeft()`
 
-`float`
+**Retorno:** `float`
 
-Retorna o percentual decorrido normalizado entre `0.0f` e `1.0f`.
+**Descrição:** Retorna o tempo restante em segundos até atingir a meta.
 
-`getTimeLeft()`
+**Método:** `isActive()`
 
-`float`
+**Retorno:** `bool`
 
-Retorna o tempo restante em segundos até atingir a meta.
+**Descrição:** Retorna `true` se o temporizador estiver em contagem ativa.
 
-`isActive()`
+**Método:** `isLoop()`
 
-`bool`
+**Retorno:** `bool`
 
-Retorna `true` se o temporizador estiver em contagem ativa.
+**Descrição:** Retorna `true` se o temporizador reinicia automaticamente ao atingir o alvo.
 
-`isLoop()`
+**Método:** `isFinished()`
 
-`bool`
+**Retorno:** `bool`
 
-Retorna `true` se o temporizador reinicia automaticamente ao atingir o alvo.
-
-`isFinished()`
-
-`bool`
-
-Retorna `true` se atingiu o fim e está parado (apenas em modo _one-shot_).
+**Descrição:** Retorna `true` se atingiu o fim e está parado (apenas em modo _one-shot_).
 
 ## 💻 Exemplo Prático de Aplicação
 
 C++
 
-```
+```c++
 #include <engine/client/core.hpp>
 
 class PlayerLayer : public hellix::core::Layer {
